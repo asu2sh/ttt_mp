@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2020",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "../data/modules/build",
+    "rootDir": "src",
+    "types": []
+  },
+  "include": ["src/**/*"]
+}
+

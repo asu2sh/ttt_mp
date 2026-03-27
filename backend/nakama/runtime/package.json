@@ -1,0 +1,13 @@
+{
+  "name": "ttt-nakama-runtime",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json -w"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
+

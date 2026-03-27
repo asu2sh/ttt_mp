@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ttt-postgres
+    environment:
+      POSTGRES_DB: nakama
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  nakama:
+    image: heroiclabs/nakama:3.22.0
+    container_name: ttt-nakama
+    entrypoint:
+      - /bin/sh
+      - -ecx
+      - |
+        /nakama/nakama migrate up --database.address postgres:postgres@postgres:5432/nakama?sslmode=disable
+        exec /nakama/nakama --config /nakama/data/local.yml
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "7349:7349" # console
+      - "7350:7350" # http
+      - "7351:7351" # grpc
+    volumes:
+      - ./backend/nakama/data:/nakama/data
+
+volumes:
+  postgres_data:
+

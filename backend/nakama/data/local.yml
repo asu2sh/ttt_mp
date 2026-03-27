@@ -1,0 +1,24 @@
+name: ttt
+data_dir: /nakama/data
+
+logger:
+  level: "INFO"
+
+database:
+  address:
+    - "postgres:postgres@postgres:5432/nakama?sslmode=disable"
+
+socket:
+  server_key: "dev_server_key_change_me"
+
+runtime:
+  js_entrypoint: "build/index.js"
+
+matchmaker:
+  max_tickets: 10000
+
+console:
+  port: 7349
+  username: "admin"
+  password: "password"
+
